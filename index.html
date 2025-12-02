@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio</title>
+    <link rel="shortcut icon" href="Imagenes/Favicon.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Space Mono', monospace;
+            position: relative;
+        }
+
+        /* Contenedor para centrar todo */
+        .contenedor-inicio {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        #nave {
+            width: 550px;
+            max-width: 90vw;
+            height: auto;
+            transition: transform 2s ease-out, opacity 1.5s ease-out;
+            cursor: pointer;
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        /* Animación de flotación sutil */
+        @keyframes flotar {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+
+
+        .despegando {
+            animation: despegar 2s ease-out forwards !important;
+        }
+
+        @keyframes despegar {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-30vh) scale(1.2);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-120vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Contenedor para centrar todo */
+        .contenedor-inicio {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Texto indicativo */
+        .texto-inicio {
+            margin-top: 30px;
+            font-size: 18px;
+            color: #333;
+            text-align: center;
+            opacity: 0;
+            animation: aparecer 1s ease-in forwards;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive para tablets */
+        @media (max-width: 768px) {
+            #nave {
+                width: 400px;
+                max-width: 85vw;
+            }
+
+            .texto-inicio {
+                font-size: 16px;
+                margin-top: 25px;
+                padding: 0 20px;
+            }
+
+            @keyframes flotar {
+                0%, 100% {
+                    transform: translateY(0px);
+                }
+                50% {
+                    transform: translateY(-15px);
+                }
+            }
+        }
+
+        /* Responsive para móviles */
+        @media (max-width: 480px) {
+            #nave {
+                width: 300px;
+                max-width: 80vw;
+            }
+
+            .texto-inicio {
+                font-size: 14px;
+                margin-top: 20px;
+                padding: 0 15px;
+            }
+
+            @keyframes flotar {
+                0%, 100% {
+                    transform: translateY(0px);
+                }
+                50% {
+                    transform: translateY(-10px);
+                }
+            }
+        }
+
+        /* Móviles muy pequeños */
+        @media (max-width: 360px) {
+            #nave {
+                width: 250px;
+                max-width: 75vw;
+            }
+
+            .texto-inicio {
+                font-size: 13px;
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor-inicio">
+        <img id="nave" src="Imagenes/Nave.png" alt="Nave de Inicio">
+        <p class="texto-inicio">Haz clic para despegar 🚀</p>
+    </div>
+
+    <script>
+        const nave = document.getElementById("nave");
+        const texto = document.querySelector(".texto-inicio");
+
+        // Función para iniciar despegue
+        function iniciarDespegue() {
+            nave.classList.add("despegando");
+            
+            // Ocultar texto gradualmente
+            setTimeout(() => {
+                texto.style.transition = "opacity 0.5s";
+                texto.style.opacity = "0";
+            }, 500);
+            
+            setTimeout(() => {
+                window.location.href = "Página_Principal.html";
+            }, 2000);
+        }
+
+        // Click en la nave
+        nave.addEventListener("click", iniciarDespegue);
+
+        // Soporte para teclado (Enter o Espacio)
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                iniciarDespegue();
+            }
+        });
+
+        // Soporte para táctil (mejor experiencia móvil)
+        nave.addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            iniciarDespegue();
+        });
+    </script>
+</body>
+</html>
